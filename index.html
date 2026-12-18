@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الروبوت البرمجي (RPA) في خمس دقائق</title>
+<meta name="claude:search" content="Arabic 8-bit pixel-art game explainer of robotic process automation (RPA). A pixel robot sprite walks square by square on a board between office stations to run the steps the visitor arranges, then fails when the input file changes. Two levels, stars, an understanding check and a hypothetical campus case. Dark night-sky retro look with notched pixel frames, right-to-left.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#1a1c2c;--bg:#1a1c2c;--card:#262b44;--card2:#333c57;--ink:#f4f4f4;--muted:#b6c3d4;--edge:#94b0c2;--yel:#ffcd75;--red:#b13e53;--org:#ef7d57;--grn:#a7f070;--cyan:#73eff7;--blue:#3b5dc9;--sq1:#566c86;--sq2:#333c57}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' shape-rendering='crispEdges'%3E%3Cg fill='%23566c86'%3E%3Crect x='12' y='20' width='4' height='4'/%3E%3Crect x='90' y='8' width='4' height='4'/%3E%3Crect x='160' y='44' width='4' height='4'/%3E%3Crect x='50' y='88' width='4' height='4'/%3E%3Crect x='130' y='120' width='4' height='4'/%3E%3Crect x='20' y='150' width='4' height='4'/%3E%3Crect x='176' y='170' width='4' height='4'/%3E%3Crect x='96' y='182' width='4' height='4'/%3E%3C/g%3E%3Cg fill='%23ffcd75'%3E%3Crect x='70' y='48' width='4' height='4'/%3E%3Crect x='146' y='84' width='4' height='4'/%3E%3Crect x='36' y='120' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font-family:Tajawal,Tahoma,"Segoe UI",sans-serif;font-size:18px;line-height:1.75}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:4px solid var(--yel);outline-offset:4px}
+button{font:inherit;cursor:pointer}
+.px{box-shadow:0 -4px 0 0 var(--edge),0 4px 0 0 var(--edge),-4px 0 0 0 var(--edge),4px 0 0 0 var(--edge)}
+.sp{display:block;width:100%;height:100%;shape-rendering:crispEdges;overflow:visible}
+</style>
+</head>
+<body>
+
+<style>
+header.hero{max-width:780px;margin:0 auto;padding:30px 24px 8px;display:flex;gap:18px;align-items:center}
+.hero .txt{flex:1}
+.hero .tag{display:inline-block;background:var(--yel);color:var(--k);padding:0 12px;font-weight:800;font-size:15px;margin:4px;box-shadow:0 -4px 0 0 var(--k),0 4px 0 0 var(--k),-4px 0 0 0 var(--k),4px 0 0 0 var(--k)}
+.hero h1{margin:10px 0 6px;font-size:34px;line-height:1.25;font-weight:800;text-shadow:3px 3px 0 var(--red)}
+.hero p{margin:0;color:var(--muted)}
+.hero .mascot{width:96px;height:120px;flex:none;animation:hbob .8s steps(2) infinite}
+@keyframes hbob{50%{transform:translateY(-6px)}}
+@media (max-width:520px){.hero .mascot{width:64px;height:80px}.hero h1{font-size:27px}}
+nav.path{max-width:780px;margin:12px auto 0;padding:0 24px;display:flex;flex-wrap:wrap;gap:12px}
+nav.path a{color:var(--ink);font-weight:800;text-decoration:none;background:var(--card2);padding:0 12px;font-size:16px;margin:4px;box-shadow:0 -4px 0 0 var(--cyan),0 4px 0 0 var(--cyan),-4px 0 0 0 var(--cyan),4px 0 0 0 var(--cyan)}
+main{max-width:780px;margin:0 auto;padding:8px 24px 40px}
+section.card{background:var(--card);padding:20px;margin:30px 4px}
+section.card h2{margin:0 0 10px;font-size:24px;line-height:1.4;font-weight:800;color:var(--yel)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--yel);color:var(--k);font-size:19px;margin-inline-end:10px;font-weight:800;vertical-align:middle}
+.lead{color:var(--muted)}
+</style>
+<header class="hero">
+  <div class="txt">
+    <span class="tag">نموذج أولي · مستويان ونجوم</span>
+    <h1>الروبوت البرمجي (RPA) في خمس دقائق</h1>
+    <p>برمج روبوتًا صغيرًا ليشتغل مكان موظف، ثم اكتشف متى يفشل. المدة التقريبية: ٤–٦ دقائق.</p>
+  </div>
+  <div class="mascot" aria-hidden="true"><svg class="sp" viewBox="0 0 12 15" id="heroBot"></svg></div>
+</header>
+<nav class="path" aria-label="مسار الصفحة">
+  <a href="#what">١. ما هو؟</a><a href="#play">٢. العب</a><a href="#check">٣. اختبر فهمك</a><a href="#case">٤. في الجامعة</a><a href="#sources">٥. المصادر</a>
+</nav>
+
+<main>
+
+<section class="card px" id="what">
+<style>
+#what .big{font-size:21px;font-weight:800;margin:6px 0;color:var(--cyan)}
+#what ul{margin:8px 0 0;padding-inline-start:22px}
+#what .not{color:var(--muted);font-size:16px}
+</style>
+<h2><span class="num" aria-hidden="true">1</span>ما هو الـ RPA؟</h2>
+<p class="big">برنامج «روبوت» يقلّد خطوات موظف على الكمبيوتر، ويكررها بنفس الترتيب كل مرة.</p>
+<ul>
+  <li><b>مثال استخدام:</b> نسخ بيانات من ملف Excel إلى نظام بدل ما يكتبها شخص بيده.</li>
+  <li><b>الفكرة الأساسية:</b> الروبوت يتبع <b>قواعد مكتوبة مسبقًا</b>. هو ما يفهم المعنى، فقط ينفّذ.</li>
+</ul>
+<p class="not">ليس آلة حقيقية. اسمه «روبوت» لأنه ينفّذ مهمة متكررة بدل الإنسان.</p>
+<p class="callout"><b>RPA ≠ ذكاء اصطناعي:</b> الـ RPA يتبع قواعد ثابتة كتبها إنسان ولا يتعلم من تلقاء نفسه. أما الذكاء الاصطناعي فيمكنه التعلّم من البيانات والتعامل مع حالات لم تُكتب له قاعدة بها.</p>
+</section>
+
+<section class="card px" id="play">
+<style>
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:4px 0 14px}
+.lvl{background:var(--blue);color:#fff;padding:0 14px;font-weight:800;margin:4px;box-shadow:0 -4px 0 0 var(--cyan),0 4px 0 0 var(--cyan),-4px 0 0 0 var(--cyan),4px 0 0 0 var(--cyan)}
+.stars{display:flex;gap:6px}
+.stars svg{width:30px;height:30px;shape-rendering:crispEdges}
+.task{background:var(--card2);padding:8px 14px;margin:8px 4px 16px;font-weight:800;box-shadow:0 -4px 0 0 var(--yel),0 4px 0 0 var(--yel),-4px 0 0 0 var(--yel),4px 0 0 0 var(--yel)}
+.stage{background:var(--k);padding:44px 10px 8px;margin:4px}
+.board{position:relative;display:grid;grid-template-columns:repeat(6,1fr);direction:ltr;box-shadow:0 0 0 4px var(--edge)}
+.sq{aspect-ratio:1;position:relative;display:flex;align-items:center;justify-content:center;background:var(--sq1);transition:background .15s steps(2)}
+.sq.dk{background:var(--sq2)}
+.sq.trail::after{content:"";position:absolute;width:20%;height:20%;background:var(--yel);top:40%;left:40%}
+.sq.st .art{width:68%;height:68%;margin-top:-8%}
+.sq .lb{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);background:var(--k);color:var(--ink);padding:0 5px;font-size:11px;line-height:1.4;font-weight:800;white-space:nowrap;direction:rtl}
+.sq.on{background:#8a6a2a!important}
+.sq.on .lb{background:var(--yel);color:var(--k)}
+.sq.err{background:var(--red)!important}
+.robot{position:absolute;top:0;left:0;width:16.6667%;aspect-ratio:1;padding:3px 0;z-index:3;transition:transform .22s steps(4)}
+.robot .rbox{width:100%;height:100%;display:flex;justify-content:center}
+.robot .rbox svg{height:100%;width:auto;aspect-ratio:12/15}
+.robot.face-l .rbox svg{transform:scaleX(-1)}
+.robot.shake .rbox{animation:shake .12s steps(2) 6}
+@keyframes shake{50%{translate:5px 0}}
+.robot.jump .rbox{animation:jump .3s steps(3) 4}
+@keyframes jump{50%{translate:0 -10px}}
+.carry{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:6px;background:var(--k);color:var(--ink);padding:0 8px;font-size:13px;font-weight:800;white-space:nowrap;display:none;direction:rtl;box-shadow:0 -3px 0 0 var(--yel),0 3px 0 0 var(--yel),-3px 0 0 0 var(--yel),3px 0 0 0 var(--yel)}
+.carry.show{display:block}
+.carry.wrong{background:var(--red);box-shadow:0 -3px 0 0 var(--org),0 3px 0 0 var(--org),-3px 0 0 0 var(--org),3px 0 0 0 var(--org)}
+.m-happy,.m-sad,.m-think{display:none}
+.robot[data-mood="happy"] .m-normal,.robot[data-mood="sad"] .m-normal,.robot[data-mood="think"] .m-normal{display:none}
+.robot[data-mood="happy"] .m-happy,.robot[data-mood="sad"] .m-sad,.robot[data-mood="think"] .m-think{display:inline}
+.legB{opacity:0}
+.robot.walk .legA{animation:la .24s steps(1) infinite}
+.robot.walk .legB{animation:lb .24s steps(1) infinite}
+@keyframes la{0%{opacity:1}50%{opacity:0}}
+@keyframes lb{0%{opacity:0}50%{opacity:1}}
+.bulb{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.3}}
+.moves{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px;margin:12px 2px 2px;color:var(--muted)}
+.say{min-height:3.4em;margin:16px 4px 8px;padding:6px 14px;background:var(--card2);font-weight:700;box-shadow:0 -4px 0 0 var(--edge),0 4px 0 0 var(--edge),-4px 0 0 0 var(--edge),4px 0 0 0 var(--edge)}
+.sheetnote{font-size:15px;color:var(--muted);margin:14px 0 4px}
+.sheet{width:100%;border-collapse:collapse;font-size:16px;margin:4px 0}
+.sheet th,.sheet td{border:3px solid var(--k);padding:2px 10px;text-align:start;background:var(--card2)}
+.sheet th{background:var(--blue);color:#fff}
+.sheet .reads{background:var(--yel);color:var(--k);font-weight:800}
+.sheet th.right,.sheet td.right{background:#2d6a3e;color:#fff;font-weight:800}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.cmp div{padding:6px 10px;background:var(--card2);font-weight:800}
+.cmp .good{box-shadow:0 -3px 0 0 var(--grn),0 3px 0 0 var(--grn),-3px 0 0 0 var(--grn),3px 0 0 0 var(--grn)}
+.cmp .badv{box-shadow:0 -3px 0 0 var(--org),0 3px 0 0 var(--org),-3px 0 0 0 var(--org),3px 0 0 0 var(--org)}
+.cmp small{display:block;font-weight:500;color:var(--muted)}
+.callout{margin:14px 4px 4px;padding:8px 14px;background:var(--card2);box-shadow:0 -4px 0 0 var(--cyan),0 4px 0 0 var(--cyan),-4px 0 0 0 var(--cyan),4px 0 0 0 var(--cyan)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+@media (max-width:620px){.cols{grid-template-columns:1fr}}
+.box h3{font-size:18px;margin:0 0 2px;font-weight:800;color:var(--cyan)}
+.note{font-size:15px;color:var(--muted);margin:2px 0 10px}
+.pool,.plan{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.stepbtn{display:block;width:calc(100% - 8px);margin:0 4px;text-align:start;min-height:50px;background:var(--blue);color:#fff;border:0;padding:6px 12px;font-weight:700;box-shadow:0 -4px 0 0 var(--cyan),0 4px 0 0 var(--cyan),-4px 0 0 0 var(--cyan),4px 0 0 0 var(--cyan)}
+.stepbtn:active{transform:translateY(3px)}
+.stepbtn[aria-disabled="true"]{opacity:.35;cursor:not-allowed;box-shadow:0 -4px 0 0 var(--sq1),0 4px 0 0 var(--sq1),-4px 0 0 0 var(--sq1),4px 0 0 0 var(--sq1)}
+.planitem{display:flex;align-items:center;gap:8px;min-height:50px;padding:4px 8px;margin:0 4px;background:var(--card2);box-shadow:0 -4px 0 0 var(--edge),0 4px 0 0 var(--edge),-4px 0 0 0 var(--edge),4px 0 0 0 var(--edge)}
+.planitem .t{flex:1;font-weight:700}
+.planitem.doing{background:var(--yel);color:var(--k)}
+.planitem.done{background:#2d6a3e}
+.planitem.fail{background:var(--red)}
+.planitem .st{font-weight:800;font-size:15px;white-space:nowrap}
+.rm{min-height:38px;border:0;background:var(--k);color:var(--ink);padding:0 12px;font-size:15px;font-weight:700}
+.empty{color:var(--muted);padding:14px;text-align:center;margin:0 4px;box-shadow:0 -4px 0 0 var(--sq1),0 4px 0 0 var(--sq1),-4px 0 0 0 var(--sq1),4px 0 0 0 var(--sq1)}
+fieldset.predict{border:0;margin:22px 4px 8px;padding:6px 14px;background:var(--card2);box-shadow:0 -4px 0 0 var(--org),0 4px 0 0 var(--org),-4px 0 0 0 var(--org),4px 0 0 0 var(--org)}
+fieldset.predict legend{font-weight:800;padding:0 8px;background:var(--org);color:var(--k)}
+fieldset.predict label{display:inline-flex;align-items:center;gap:6px;margin-inline-end:18px;min-height:44px;font-weight:700}
+input[type=radio]{width:22px;height:22px;accent-color:var(--yel)}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin:14px 4px}
+.btn{min-height:50px;border:0;padding:4px 22px;font-weight:800;background:var(--card2);color:var(--ink);box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink)}
+.btn:active:not(:disabled){transform:translateY(3px)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.go{background:var(--yel);color:var(--k)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.result{padding:12px 16px;margin:16px 4px;display:none;background:var(--k)}
+.result.show{display:block}
+.result.ok{box-shadow:0 -4px 0 0 var(--grn),0 4px 0 0 var(--grn),-4px 0 0 0 var(--grn),4px 0 0 0 var(--grn)}
+.result.bad{box-shadow:0 -4px 0 0 var(--org),0 4px 0 0 var(--org),-4px 0 0 0 var(--org),4px 0 0 0 var(--org)}
+.result.warn{box-shadow:0 -4px 0 0 var(--yel),0 4px 0 0 var(--yel),-4px 0 0 0 var(--yel),4px 0 0 0 var(--yel)}
+.result p{margin:4px 0}
+.result .hd{font-weight:800;margin:0 0 4px;font-size:20px}
+.result.ok .hd{color:var(--grn)}.result.bad .hd{color:var(--org)}.result.warn .hd{color:var(--yel)}
+.change{display:none;margin:22px 4px 8px;padding:12px 16px;background:var(--card2);box-shadow:0 -4px 0 0 var(--yel),0 4px 0 0 var(--yel),-4px 0 0 0 var(--yel),4px 0 0 0 var(--yel)}
+.change.show{display:block}
+.change h3{margin:0 0 4px;font-size:20px;font-weight:800;color:var(--yel)}
+</style>
+<h2><span class="num" aria-hidden="true">2</span>العب: برمج الروبوت</h2>
+<div class="hud">
+  <span class="lvl" id="lvl">المستوى ١: الحضور</span>
+  <span class="stars" id="stars" role="img" aria-label="النجوم: 0 من 3"></span>
+</div>
+<div class="task">المهمة: انقل رقم الطالب من ملف الحضور إلى نظام السجلات، ثم احفظ.</div>
+
+<div class="stage px" id="stage">
+  <div class="board" id="board" aria-hidden="true">
+    <div class="robot" id="robot" data-mood="normal">
+      <div class="carry" id="carry"></div>
+      <div class="rbox"><svg class="sp" viewBox="0 0 12 15" id="rbot"></svg></div>
+    </div>
+  </div>
+  <div class="moves"><span>رقعة المكتب</span><span id="moves">الحركات: 0</span></div>
+</div>
+<div class="say" id="say" role="status" aria-live="polite">الروبوت جاهز. رتّب له الخطوات ثم شغّله.</div>
+
+<p class="sheetnote">ملف الحضور الذي سيقرأه الروبوت (بيانات مثالية مخترعة):</p>
+<div id="sheetWrap"></div>
+
+<div class="cols">
+  <div class="box">
+    <h3>الخطوات المتاحة</h3>
+    <p class="note">اضغط الخطوة لإضافتها إلى برنامج الروبوت.</p>
+    <ul class="pool" id="pool"></ul>
+  </div>
+  <div class="box">
+    <h3>برنامج الروبوت (بالترتيب)</h3>
+    <p class="note">لتغيير الترتيب: أزل خطوة ثم أضفها من جديد.</p>
+    <ol class="plan" id="plan"></ol>
+  </div>
+</div>
+
+<fieldset class="predict">
+  <legend id="predLegend">قبل التشغيل: هل تتوقع أن ينجح الروبوت؟</legend>
+  <label><input type="radio" name="pred" value="yes"> نعم</label>
+  <label><input type="radio" name="pred" value="no"> لا</label>
+</fieldset>
+
+<div class="actions">
+  <button class="btn go" id="run" type="button">▶ شغّل الروبوت</button>
+  <button class="btn" id="reset" type="button">إعادة من البداية</button>
+</div>
+
+<div id="result" class="result" role="status" aria-live="polite"></div>
+
+<div class="change" id="changeBox">
+  <h3>المستوى ٢: الملف تغيّر!</h3>
+  <p style="margin:0 0 10px">في الواقع الملفات تتغيّر. أضفنا للملف عمودًا جديدًا في البداية، وقواعد الروبوت ما تغيّرت. شغّله بنفس البرنامج وشوف وش يصير.</p>
+  <button class="btn primary" id="changeBtn" type="button">ابدأ المستوى ٢</button>
+</div>
+<p class="note" style="margin-top:16px">هذا نموذج مبسّط لتوضيح الفكرة، وليس منتج RPA حقيقيًا. الأرقام والأسماء مخترعة للتوضيح فقط.</p>
+</section>
+
+<section class="card px" id="check">
+<style>
+#check .opt{display:flex;gap:10px;align-items:flex-start;min-height:50px;padding:8px 12px;margin:14px 4px;cursor:pointer;background:var(--card2);font-weight:500;box-shadow:0 -4px 0 0 var(--edge),0 4px 0 0 var(--edge),-4px 0 0 0 var(--edge),4px 0 0 0 var(--edge)}
+#check .opt input{margin-top:6px;flex:none}
+</style>
+<h2><span class="num" aria-hidden="true">3</span>اختبر فهمك</h2>
+<form id="qform">
+<fieldset style="border:0;padding:0;margin:0">
+<legend style="font-weight:800;margin-bottom:6px">أُضيف عمود جديد في أول الملف، والروبوت يقرأ «العمود A» بحسب قاعدته. وش المتوقع؟</legend>
+<label class="opt"><input type="radio" name="q" value="a"><span>الروبوت يلاحظ أن الملف تغيّر ويعدّل قاعدته بنفسه.</span></label>
+<label class="opt"><input type="radio" name="q" value="b"><span>الروبوت ينفّذ قاعدته كما هي، فيقرأ العمود الأول حتى لو لم يعد رقم الطالب.</span></label>
+<label class="opt"><input type="radio" name="q" value="c"><span>الروبوت يتوقف ويسأل الموظف دائمًا قبل أي خطأ.</span></label>
+</fieldset>
+<div class="actions"><button class="btn primary" id="qcheck" type="submit">تحقق من إجابتي</button><button class="btn" id="qretry" type="button" hidden>حاول مرة ثانية</button></div>
+</form>
+<div id="qres" class="result" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card px" id="case">
+<style>
+#case table{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0}
+#case th,#case td{border:3px solid var(--k);padding:6px 10px;text-align:start;vertical-align:top;background:var(--card2)}
+#case thead th{background:var(--blue);color:#fff}
+#case tbody th{color:var(--yel)}
+#case .lbl{display:inline-block;background:var(--yel);color:var(--k);padding:0 10px;font-size:14px;font-weight:800}
+#case b{color:var(--cyan)}
+</style>
+<h2><span class="num" aria-hidden="true">4</span>مثال من الجامعة</h2>
+<p><span class="lbl">سيناريو افتراضي</span> لا يمثّل أي جهة حقيقية ولا يدّعي موافقة أي جامعة أو شركة.</p>
+<p><b>المشكلة:</b> موظفو أحد الأقسام ينسخون حضور الطلاب من ملفات Excel إلى نظام السجلات يدويًا، وهذا بطيء وتتسلل فيه أخطاء الكتابة.</p>
+<p><b>الفائدة المحتملة:</b> الروبوت ينسخ نفس الحقول بنفس الترتيب كل مرة، فقد يقلّل العمل المتكرر وأخطاء النسخ. لا نذكر نسبة توفير مقاسة.</p>
+<p><b>الحد:</b> إذا تغيّر شكل الملف أو ظهر سجل غير عادي، قد يتوقف الروبوت أو ينسخ بيانات خاطئة دون أن ينتبه، كما رأيت في المستوى ٢.</p>
+<table>
+<caption style="text-align:start;font-weight:800;margin-top:10px">من المسؤول؟ (أدوار مقترحة داخل السيناريو)</caption>
+<thead><tr><th scope="col">المسؤولية</th><th scope="col">الدور المقترح</th><th scope="col">ما يفعله</th></tr></thead>
+<tbody>
+<tr><th scope="row">التخطيط</th><td>رئيس القسم</td><td>يقرر أي مهمة تُؤتمت ومن يستخدم الروبوت وما خارج النطاق.</td></tr>
+<tr><th scope="row">التنفيذ</th><td>فريق تقنية المعلومات</td><td>يبني الروبوت ويجرّبه على ملفات تجريبية قبل الإطلاق.</td></tr>
+<tr><th scope="row">الإدارة</th><td>الموظفون الإداريون</td><td>يراقبون التشغيل ويراجعون الحالات غير العادية ويعدّلون القواعد عند تغيّر الملفات.</td></tr>
+<tr><th scope="row">الحوكمة</th><td>لجنة الشؤون الأكاديمية وحماية البيانات</td><td>تضع قواعد الاستخدام وتوافق على البيانات المسموح للروبوت بالوصول إليها، وهي المسؤولة عن الالتزام.</td></tr>
+</tbody></table>
+<p><b>ما يجب أن تعرفه:</b> الروبوت قد يكرر خطأ آلاف المرات دون أن ينتبه أحد، ويتعامل مع بيانات طلاب شخصية.
+<b>إجراء الحماية:</b> يعلّم الروبوت السجلات غير العادية لمراجعة بشرية، ويحتفظ بسجل بكل ما غيّره، ويصل فقط للحقول التي يحتاجها.
+<b>المسؤول عنه:</b> الموظفون الإداريون يراجعون السجلات المعلّمة، واللجنة توافق على قواعد الوصول.</p>
+</section>
+
+<section class="card px" id="sources">
+<h2><span class="num" aria-hidden="true">5</span>المصادر</h2>
+<p style="font-size:15px;color:var(--muted)">النموذج الأولي: المصادر التالية قيد التحقق قبل التسليم النهائي.</p>
+<ul>
+<li>van der Aalst, W., Bichler, M., &amp; Heinzl, A. (2018). Robotic Process Automation. <i>Business &amp; Information Systems Engineering</i>.</li>
+<li>IEEE Std 2755-2017: Guide for Terms and Concepts in Intelligent Process Automation.</li>
+<li>مصدر تعليمي ثالث عن أساسيات RPA (يُحدَّد لاحقًا).</li>
+</ul>
+<p style="font-size:15px;color:var(--muted)">الروبوت والرسوم البكسل من تصميمي. استعنت بأداة ذكاء اصطناعي في كتابة الشيفرة وراجعت منطقها واختبرته بنفسي.</p>
+</section>
+
+</main>
+<footer style="max-width:780px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:16px">
+<p>رابط التقييم الرسمي سيضعه المدرّس هنا وفي نهاية المسار (لم يصدر بعد). التقييم مرة واحدة لكل مشروع.</p>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var STEPS={open:'افتح ملف الحضور',read:'اقرأ رقم الطالب من العمود A',type:'اكتب الرقم في نظام السجلات',save:'احفظ السجل'};
+  var LABEL={start:'بداية',open:'ملفات',read:'ماسح',type:'حاسوب',save:'حفظ'};
+  var POOL=['type','save','open','read'];
+  var NORMAL={cols:['A: رقم الطالب','B: الاسم','C: الحالة'],rows:[['2231001','طالب ١','حاضر'],['2231002','طالب ٢','غائب']],read:'2231001'};
+  var CHANGED={cols:['A: ملاحظات','B: رقم الطالب','C: الاسم','D: الحالة'],rows:[['غائب بعذر','2231001','طالب ١','حاضر'],['—','2231002','طالب ٢','غائب']],read:'غائب بعذر'};
+  var plan=[],mode='normal',running=false,stars={s1:false,s2:false,s3:false},pos='start';
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- pixel art: sprites are drawn from small text maps (original artwork) ---- */
+  var PAL={k:'#1a1c2c',g:'#94b0c2',w:'#f4f4f4',b:'#41a6f6',B:'#3b5dc9',n:'#333c57',v:'#0f1020',q:'#a7f070',r:'#b13e53',y:'#ffcd75',e:'#73eff7',o:'#ef7d57',R:'#ef4f4f'};
+  function px(rows,y0){
+    var out='';y0=y0||0;
+    rows.forEach(function(row,y){
+      var x=0;
+      while(x<row.length){
+        var ch=row.charAt(x);if(ch==='.'){x++;continue}
+        var s=x;while(x<row.length&&row.charAt(x)===ch)x++;
+        out+='<rect x="'+s+'" y="'+(y+y0)+'" width="'+(x-s)+'" height="1.02" fill="'+PAL[ch]+'"/>';
+      }
+    });
+    return out;
+  }
+  function setc(row,idx,ch){var a=row.split('');idx.forEach(function(i){a[i]=ch});return a.join('')}
+  function robotBody(mood){
+    var r=['.....RR.....','.....kk.....','.kkkkkkkkkk.','.kbbbbbbbbk.','.kbvvvvvvbk.','.kbvvvvvvbk.','.kbvvvvvvbk.','.kbbbbbbbbk.','..kkkkkkkk..','gkbbbbbbbbkg','gkbbbyybbbkg','gkbbbyybbbkg','.kkkkkkkkkk.'];
+    if(mood==='normal'){r[4]=setc(r[4],[4,7],'e');r[5]=setc(r[5],[4,7],'e')}
+    if(mood==='happy'){r[4]=setc(r[4],[4,7],'e');r[5]=setc(r[5],[3,5,6,8],'e')}
+    if(mood==='sad'){r[4]=setc(r[4],[3,5,6,8],'o');r[5]=setc(r[5],[4,7],'o');r[6]=setc(r[6],[3,5,6,8],'o')}
+    if(mood==='think'){r[4]=setc(r[4],[4],'y');r[5]=setc(r[5],[4,7],'y')}
+    return r;
+  }
+  var LEG_A=['..gg....gg..','..gg....gg..'],LEG_B=['...gg..gg...','..ggg..ggg..'];
+  function robotSVG(){
+    var h='<g class="bulb">'+px(['.....RR.....'])+'</g>';
+    ['normal','happy','sad','think'].forEach(function(m){
+      var rows=robotBody(m);rows[0]='............';
+      h+='<g class="m-'+m+'">'+px(rows)+'</g>';
+    });
+    h+='<g class="legA">'+px(LEG_A,13)+'</g><g class="legB">'+px(LEG_B,13)+'</g>';
+    return h;
+  }
+  var ART={
+    start:['..kk........','..krrrr.....','..krrrrrr...','..krrrr.....','..k.........','..k.........','..k.........','..k.........','..k.........','.kkkkkk.....','.kyyyyk.....','.kkkkkk.....'],
+    open:['..kkkkkkkk..','.kggggggggk.','.kgwwwwwwgk.','.kgwwkkwwgk.','.kgwwwwwwgk.','.kggggggggk.','.kgwwwwwwgk.','.kgwwkkwwgk.','.kgwwwwwwgk.','.kggggggggk.','..kkkkkkkk..','..k......k..'],
+    read:['............','............','............','.kkkkkkkkkk.','.kggggggggk.','.kgwwwwwwgk.','.kgoooooogk.','.kgwwwwwwgk.','.kggggggggk.','.kkkkkkkkkk.','............','............'],
+    type:['.kkkkkkkkkk.','.knnnnnnnnk.','.knvvvvvvnk.','.knvqqvvvnk.','.knvvvvvvnk.','.knvvqqqvnk.','.knnnnnnnnk.','.kkkkkkkkkk.','....kkkk....','..kkggggkk..','.kggggggggk.','.kkkkkkkkkk.'],
+    save:['.kkkkkkkkkk.','.kBBggggBBk.','.kBBgkggBBk.','.kBBggggBBk.','.kBBBBBBBBk.','.kBBBBBBBBk.','.kBwwwwwwBk.','.kBwkkkkwBk.','.kBwwwwwwBk.','.kBwkkkwwBk.','.kBwwwwwwBk.','.kkkkkkkkkk.']
+  };
+  var STAR=['....y....','....y....','...yyy...','yyyyyyyyy','.yyyyyyy.','..yyyyy..','..yy.yy..','.yy...yy.','.y.....y.'];
+  var STAR_OFF=STAR.map(function(r){return r.replace(/y/g,'n')});
+  function artSVG(k){return '<svg class="art sp" viewBox="0 0 12 12">'+px(ART[k])+'</svg>'}
+  $('heroBot').innerHTML=robotSVG()+'';
+  $('heroBot').parentNode.querySelector('svg').setAttribute('class','sp');
+  $('rbot').innerHTML=robotSVG();
+  // hero robot is happy
+  (function(){var h=$('heroBot');h.setAttribute('data-hero','1');var st=document.createElement('style');st.textContent='#heroBot .m-normal,#heroBot .m-sad,#heroBot .m-think{display:none}#heroBot .m-happy{display:inline}#heroBot .legB{display:none}';document.head.appendChild(st)})();
+
+  function wait(ms){return new Promise(function(r){setTimeout(r,rm?0:ms)})}
+  function pred(){var e=document.querySelector('input[name=pred]:checked');return e?e.value:null}
+  function say(t){$('say').textContent=t}
+  function mood(m){$('robot').setAttribute('data-mood',m)}
+
+  /* ---- scene: a game board, the robot moves one square at a time ---- */
+  var COLS=6,ROWS=5;
+  var COORD={start:[0,4],open:[4,4],read:[4,2],type:[1,2],save:[1,0]};
+  var cur=[0,4],moves=0;
+  function renderTiles(){
+    var b=$('board'),rob=$('robot');
+    Array.prototype.slice.call(b.querySelectorAll('.sq')).forEach(function(n){n.remove()});
+    var frag=document.createDocumentFragment(),at={};
+    Object.keys(COORD).forEach(function(k){at[COORD[k][0]+','+COORD[k][1]]=k});
+    for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
+      var d=document.createElement('div'),k=at[c+','+r];
+      d.className='sq'+((c+r)%2?' dk':'')+(k?' st':'');
+      if(k){d.id='tile-'+k;d.innerHTML=artSVG(k)+'<span class="lb">'+LABEL[k]+'</span>'}
+      frag.appendChild(d);
+    }
+    b.insertBefore(frag,rob);
+  }
+  function sqAt(c,r){return $('board').querySelectorAll('.sq')[r*COLS+c]}
+  function setPos(c,r,animate){
+    var rb=$('robot');
+    if(!animate)rb.style.transition='none';
+    rb.style.transform='translate('+(c*100)+'%,'+(r*100)+'%)';
+    if(!animate){void rb.offsetWidth;rb.style.transition=''}
+    cur=[c,r];
+  }
+  function place(id,animate){var p=COORD[id];if(p){setPos(p[0],p[1],animate);pos=id}}
+  function hop(c,r){
+    var rb=$('robot');
+    if(c<cur[0])rb.classList.add('face-l');else if(c>cur[0])rb.classList.remove('face-l');
+    setPos(c,r,true);moves++;$('moves').textContent='الحركات: '+moves;
+    var q=sqAt(c,r);if(q&&!q.classList.contains('st'))q.classList.add('trail');
+    return wait(260);
+  }
+  async function walkTo(id){
+    var t=COORD[id],rb=$('robot');
+    if(cur[0]!==t[0]||cur[1]!==t[1]){
+      rb.classList.add('walk');
+      while(cur[0]!==t[0])await hop(cur[0]+(t[0]>cur[0]?1:-1),cur[1]);
+      while(cur[1]!==t[1])await hop(cur[0],cur[1]+(t[1]>cur[1]?1:-1));
+      rb.classList.remove('walk');
+    }
+    pos=id;
+    document.querySelectorAll('.sq.st').forEach(function(x){x.classList.remove('on')});
+    $('tile-'+id).classList.add('on');
+  }
+  function setCarry(txt,wrong){
+    var c=$('carry');if(!txt){c.className='carry';c.textContent='';return}
+    c.textContent=txt;c.className='carry show'+(wrong?' wrong':'');
+  }
+  function clearScene(){
+    document.querySelectorAll('.sq').forEach(function(t){t.classList.remove('on','err','trail')});
+    moves=0;$('moves').textContent='الحركات: 0';$('robot').classList.remove('face-l');
+    setCarry('');mood('normal');$('robot').classList.remove('shake','jump','walk');
+  }
+
+  function renderStars(){
+    var n=(stars.s1?1:0)+(stars.s2?1:0)+(stars.s3?1:0),h='';
+    [stars.s1,stars.s2,stars.s3].forEach(function(on){h+='<svg viewBox="0 0 9 9" aria-hidden="true">'+px(on?STAR:STAR_OFF)+'</svg>'});
+    $('stars').innerHTML=h;$('stars').setAttribute('aria-label','النجوم: '+n+' من 3');
+  }
+  function renderSheet(){
+    var d=mode==='normal'?NORMAL:CHANGED,h='<table class="sheet"><thead><tr>';
+    var ri=(mode==='normal')?-1:1;
+    d.cols.forEach(function(c,i){h+='<th scope="col"'+(i===0?' class="reads"':(i===ri?' class="right"':''))+'>'+c+(i===0?' ← يقرأه الروبوت':'')+(i===ri?' ← الرقم الصحيح هنا':'')+'</th>'});
+    h+='</tr></thead><tbody>';
+    d.rows.forEach(function(r){h+='<tr>';r.forEach(function(c,i){h+='<td'+(i===0?' class="reads"':(i===ri?' class="right"':''))+'>'+c+'</td>'});h+='</tr>'});
+    $('sheetWrap').innerHTML=h+'</tbody></table>';
+    $('lvl').textContent=mode==='normal'?'المستوى ١: الحضور':'المستوى ٢: الملف تغيّر';
+  }
+  function renderPool(){
+    var ul=$('pool');ul.innerHTML='';
+    POOL.forEach(function(id){
+      var li=document.createElement('li'),b=document.createElement('button');
+      b.type='button';b.className='stepbtn';b.id='pool-'+id;b.textContent=STEPS[id];
+      if(plan.indexOf(id)>-1)b.setAttribute('aria-disabled','true');
+      b.addEventListener('click',function(){
+        if(running||plan.indexOf(id)>-1)return;
+        plan.push(id);clearResult();renderPlan();renderPool();updateButtons();
+        var last=$('plan').lastChild;if(last){var x=last.querySelector('button');if(x)x.focus()}
+      });
+      li.appendChild(b);ul.appendChild(li);
+    });
+  }
+  function renderPlan(){
+    var ol=$('plan');ol.innerHTML='';
+    if(!plan.length){var li=document.createElement('li');li.className='empty';li.textContent='البرنامج فارغ. أضف خطوات من القائمة.';ol.appendChild(li);return}
+    plan.forEach(function(id,i){
+      var li=document.createElement('li');li.className='planitem';li.id='pi-'+id;
+      var t=document.createElement('span');t.className='t';t.textContent=(i+1)+'. '+STEPS[id];
+      var st=document.createElement('span');st.className='st';st.id='st-'+id;
+      var b=document.createElement('button');b.type='button';b.className='rm';b.textContent='إزالة';
+      b.setAttribute('aria-label','إزالة الخطوة: '+STEPS[id]);
+      b.addEventListener('click',function(){
+        if(running)return;
+        plan.splice(i,1);clearResult();renderPlan();renderPool();updateButtons();
+        var p=$('pool-'+id);if(p)p.focus();
+      });
+      li.appendChild(t);li.appendChild(st);li.appendChild(b);ol.appendChild(li);
+    });
+  }
+  function updateButtons(){
+    $('run').disabled=running||!plan.length||!pred();
+    $('reset').disabled=running;
+    $('changeBtn').disabled=running||mode==='changed';
+    $('predLegend').textContent=mode==='normal'?'قبل التشغيل: هل تتوقع أن ينجح الروبوت؟':'قبل التشغيل: هل تتوقع أن يكتب الروبوت رقم الطالب الصحيح؟';
+  }
+  function clearResult(){var r=$('result');r.className='result';r.innerHTML=''}
+  function showResult(kind,title,paras){
+    var r=$('result');r.className='result show '+kind;
+    r.innerHTML='<p class="hd"></p>'+paras.map(function(){return '<p></p>'}).join('');
+    r.firstChild.textContent=title;
+    var ps=r.querySelectorAll('p');paras.forEach(function(t,i){ps[i+1].textContent=t});
+  }
+  function mark(id,cls,label){var li=$('pi-'+id),st=$('st-'+id);if(!li)return;li.className='planitem '+cls;st.textContent=label||''}
+
+  /* ---- run ---- */
+  async function run(){
+    if(running||!plan.length||!pred())return;
+    var predicted=pred()==='yes';
+    running=true;updateButtons();clearResult();clearScene();place('start',false);
+    plan.forEach(function(id){mark(id,'','')});
+    var s={open:false,read:false,typed:false,saved:false},val='',wrong=false,failMsg=null;
+    for(var i=0;i<plan.length&&!failMsg;i++){
+      var id=plan[i];mark(id,'doing','… يعمل');
+      await walkTo(id);mood('think');
+      if(id==='open'){say('أفتح ملف الحضور…');await wait(500);s.open=true;setCarry('ملف الحضور')}
+      else if(id==='read'){
+        say('أقرأ العمود A من الملف…');await wait(500);
+        if(!s.open){failMsg='الروبوت حاول يقرأ رقم الطالب لكن الملف لم يُفتح بعد.'}
+        else{s.read=true;val=(mode==='normal'?NORMAL:CHANGED).read;wrong=(mode!=='normal');setCarry(val,wrong)}
+      }
+      else if(id==='type'){
+        say(s.read?'أكتب «'+val+'» في حقل رقم الطالب…':'أكتب… لكن ما معي شيء!');await wait(550);
+        if(!s.read){failMsg='الروبوت ما عنده رقم ليكتبه، لأن خطوة القراءة لم تتم قبلها.'}
+        else{s.typed=true;setCarry('')}
+      }
+      else if(id==='save'){
+        say('أحفظ السجل…');await wait(500);
+        if(!s.typed){failMsg='الروبوت ما وجد شيئًا ليحفظه، لأن الكتابة في النظام لم تتم قبل الحفظ.'}
+        else{s.saved=true}
+      }
+      if(failMsg){mark(id,'fail','✗ توقف');$('tile-'+id).classList.add('err');mood('sad');$('robot').classList.add('shake');say('؟! ما أعرف وش أسوي. أنا أنفّذ الخطوات فقط.')}
+      else mark(id,'done','✓ تم');
+    }
+    var ok=false;
+    if(failMsg){
+      showResult('bad','توقف الروبوت',[failMsg,'السبب: الروبوت ينفّذ الخطوات بالترتيب الذي كتبته له تمامًا، ولا يعرف كيف يصلح الترتيب بنفسه.']);
+    }else if(!s.saved){
+      mood('think');say('انتهت خطواتي… لكن ما حفظت شيئًا.');
+      showResult('warn','انتهى الروبوت لكن المهمة لم تكتمل',['برنامجك لم يصل إلى خطوة الحفظ، فلم يُحفظ شيء في النظام.','الروبوت يفعل ما كُتب له فقط، ولا يضيف خطوة ناقصة من عنده.']);
+    }else if(mode==='normal'){
+      ok=true;stars.s1=true;mood('happy');$('robot').classList.add('jump');say('تمت المهمة! سجّلت رقم الطالب وحفظت.');
+      showResult('ok','نجح الروبوت',['الترتيب الصحيح: فتح الملف، قراءة الرقم، كتابته، ثم الحفظ.','نجح لأن الملف ظل بنفس شكله الذي كُتبت القواعد على أساسه.']);
+      $('changeBox').classList.add('show');
+    }else{
+      stars.s2=true;mood('happy');say('تمت المهمة! (هكذا يظن الروبوت…)');
+      setCarry('');
+      showResult('bad','الروبوت أنهى المهمة، لكن بيانات النظام خاطئة',['ما توقف ولا ظهر أي خطأ: الروبوت يظن أنه نجح. قاعدته تقول «اقرأ العمود A»، والعمود A صار يحتوي الملاحظات.','هذا مو خطؤك: القاعدة قديمة والملف هو اللي تغيّر. الروبوت لا يفهم معنى البيانات، لذلك تحتاج الأنظمة الحقيقية إلى مراجعة بشرية.']);
+      (function(){var c=document.createElement('div');c.className='cmp';
+        c.innerHTML='<div class="good"><small>المفروض أن يُكتب</small><span id="cmpA"></span></div><div class="badv"><small>ما كتبه الروبوت فعلًا</small><span id="cmpB"></span></div>';
+        $('result').insertBefore(c,$('result').children[2]);
+        $('cmpA').textContent=CHANGED.rows[0][1];$('cmpB').textContent=val;})();
+    }
+    var r=$('result');
+    if(r.classList.contains('show')){
+      var p=document.createElement('p');
+      p.textContent=(predicted===ok)?'توقعك كان صحيحًا.':'توقعك كان مختلفًا عن النتيجة. شوف السبب أعلاه.';
+      p.style.fontWeight='800';r.appendChild(p);
+    }
+    document.querySelectorAll('input[name=pred]').forEach(function(e){e.checked=false});
+    running=false;renderStars();updateButtons();
+    var rr=$('run');if(rr&&!rr.disabled)rr.focus();else $('reset').focus();
+    save();
+  }
+
+  function reset(){
+    plan=[];mode='normal';
+    $('changeBox').classList.toggle('show',stars.s1);
+    clearResult();clearScene();place('start',false);say('الروبوت جاهز. رتّب له الخطوات ثم شغّله.');
+    renderSheet();renderPlan();renderPool();
+    document.querySelectorAll('input[name=pred]').forEach(function(e){e.checked=false});
+    updateButtons();save();
+  }
+  $('run').addEventListener('click',run);
+  $('reset').addEventListener('click',reset);
+  $('changeBtn').addEventListener('click',function(){
+    if(running)return;mode='changed';renderSheet();clearResult();clearScene();place('start',false);
+    plan.forEach(function(id){mark(id,'','')});
+    say('المستوى ٢: الملف تغيّر. اختر توقعك ثم شغّل الروبوت.');
+    showResult('warn','تغيّر الملف',['أُضيف عمود «ملاحظات» في أول الملف. اختر توقعك ثم شغّل الروبوت بنفس البرنامج.']);
+    updateButtons();save();
+  });
+  document.querySelectorAll('input[name=pred]').forEach(function(e){e.addEventListener('change',updateButtons)});
+
+  /* ---- understanding check ---- */
+  var FB={
+    a:{ok:false,t:'ليس صحيحًا',d:'الروبوت لا يفهم معنى البيانات ولا يعدّل قواعده بنفسه. هذا يحتاج شخصًا يغيّر القاعدة.'},
+    b:{ok:true,t:'إجابة صحيحة',d:'الروبوت ينفّذ القاعدة حرفيًا. لذلك قرأ «ملاحظات» بدل رقم الطالب بدون أن ينتبه، وهذا سبب أهمية المراجعة البشرية.'},
+    c:{ok:false,t:'ليس صحيحًا',d:'الروبوت يسأل الموظف فقط إذا كُتبت له قاعدة تفعل ذلك. لو لم تُكتب، يكمل وقد ينسخ بيانات خاطئة كما رأيت.'}
+  };
+  $('qform').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var c=document.querySelector('input[name=q]:checked'),r=$('qres');
+    if(!c){r.className='result show warn';r.innerHTML='<p class="hd">اختر إجابة أولًا.</p>';return}
+    var f=FB[c.value];r.className='result show '+(f.ok?'ok':'bad');
+    r.innerHTML='<p class="hd"></p><p></p>';r.firstChild.textContent=f.t;r.lastChild.textContent=f.d;
+    $('qretry').hidden=f.ok;
+    if(f.ok){stars.s3=true;renderStars();save()}
+  });
+  $('qretry').addEventListener('click',function(){
+    document.querySelectorAll('input[name=q]').forEach(function(e){e.checked=false});
+    $('qres').className='result';$('qres').innerHTML='';$('qretry').hidden=true;
+  });
+
+  /* ---- state ---- */
+  function save(){}
+  var hot=window.claude&&window.claude.hot;
+  function boot(d){
+    d=d||{};
+    if(Array.isArray(d.plan))plan=d.plan.filter(function(x){return STEPS[x]});
+    if(d.mode==='changed')mode='changed';
+    if(d.stars){stars.s1=!!d.stars.s1;stars.s2=!!d.stars.s2;stars.s3=!!d.stars.s3}
+    if(stars.s1)$('changeBox').classList.add('show');
+    renderTiles();renderSheet();renderPlan();renderPool();renderStars();updateButtons();
+    place('start',false);
+  }
+  if(hot&&hot.snapshot){save=function(){hot.snapshot(function(){return {plan:plan,mode:mode,stars:stars}})}}
+  if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
+})();
+</script>
+</body>
+</html>
